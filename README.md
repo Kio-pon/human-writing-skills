@@ -20,6 +20,20 @@ A ban list removes obvious buzzwords and leaves a shorter vague paragraph. Resea
 
 Every skill in this library combines **generative human craft** (Williams topic/stress flow, Provost sentence rhythm, McEnerney reader value, Graham/Zinsser clarity, corpus-verified human syntax) with **surgical de-AI cleanup** while protecting real human habits from false-positive stripping.
 
+## Before and after
+
+### Non-fiction essay (`human-writing` + `academic-professional`)
+
+| Without skills (default LLM) | With skills loaded |
+| :--- | :--- |
+| In today's fast-paced academic landscape, student side projects often serve as a pivotal bridge between classroom theory and real-world engineering. However, despite their initial momentum, most of these initiatives quietly fade away after the final presentation, underscoring a broader challenge in project-based learning. Ultimately, sustaining a project isn't just about technical skill — it's about long-term ownership. | Most university side projects die the Monday after demo day. During the semester, a grade forces four students into the same room at 2 a.m. to wire loose sensors and patch broken routes long enough for a five-minute presentation. Once the rubric gets signed, that pressure vanishes. The survivors almost always share one trait: someone outside the team actually complains when the app breaks. |
+
+### Creative scene (`human-writing` + `creative-narrative`)
+
+| Without skills (default LLM) | With skills loaded |
+| :--- | :--- |
+| Cold dread pooled in his stomach, and he let out a breath he didn't know he was holding. Hours of meticulous soldering, late-night debugging, and careful testing had vanished in a single devastating instant. The air was thick with unspoken tension as his lab partner approached, her eyes widening in shock. Yet without skipping a beat, a silent understanding passed between them. | The lab smelled like burnt epoxy before Bilal even pulled his finger off the power switch. A thin gray thread curled off the voltage regulator and drifted toward the ceiling vent. The demo slot opened in eight minutes. His partner walked back from the water cooler with two paper cups, looked at the blackened chip and the sealed spare board beside it, and set both cups on the far edge of the bench. "Hand me the hot-air gun," she said. |
+
 ## Skills included
 
 | Skill | Purpose | Key references |
@@ -59,6 +73,39 @@ git clone https://github.com/Kio-pon/human-writing-skills.git ~/.agents/skills/w
 ```
 
 Because `SKILL.md` sits at the repo root and references every sub-skill via relative `skills/<name>/SKILL.md` paths, cloning directly into a skill directory works with zero path edits.
+
+## Usage examples
+
+Once installed, ask your agent naturally. The hub loads the matching sub-skills automatically:
+
+- *"Rewrite this README so it sounds like a person wrote it."* -> loads `human-writing`
+- *"Polish this email to my advisor using BLUF and fix any unnatural phrasing."* -> loads `human-writing` + `academic-professional`
+- *"Revise this chapter opening for pacing, subtext, and distinct dialogue."* -> loads `human-writing` + `creative-narrative`
+- *"Give me magazine-editor notes on this essay before I rewrite it."* -> loads `editor` + `human-writing`
+- *"Draft a casual Slack reply about the deployment delay."* -> loads `human-voice`
+- *"Audit the error messages and confirmation dialogs in `src/components/`."* -> loads `better-writing`
+
+## Repository structure
+
+```text
+human-writing-skills/
+├── SKILL.md                  # Unified hub router
+├── install.sh                # Installer for Claude Code, Antigravity, or custom paths
+├── scripts/validate.py       # Frontmatter, link, and portability validator
+├── CREDITS.md                # Upstream licenses and cited research
+├── LICENSE                   # MIT License
+└── skills/
+    ├── human-writing/        # Master foundation + 5 craft/research references
+    ├── academic-professional/# Academic, L2-to-native, workplace emails + collocations ref
+    ├── creative-narrative/   # Fiction craft, subtext, pacing + reporting verbs ref
+    ├── editor/               # Edit / Editorial / Rewrite modes + 6 references
+    ├── human-voice/          # Spoken linguistics casual voice
+    ├── essay-openings/       # Analytical & literary essay intros (English & Urdu)
+    ├── personal-statement/   # 5-stage SOP/PS workflow + 4 references
+    ├── technical-deep-dive-voice/
+    ├── better-writing/       # UI microcopy & i18n-safe strings
+    └── humanizer/            # Compatibility alias -> human-writing
+```
 
 ## Validation
 
